@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  ragchunk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - ./out:/app/out
+    working_dir: /app
+    command: ["--help"]
+    environment:
+      - PYTHONPATH=/app/src
+
+  # Optional: Qdrant for demo purposes (library remains records-only)
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    profiles:
+      - demo
+
+volumes:
+  qdrant_storage:
+

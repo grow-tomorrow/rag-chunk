@@ -1,0 +1,38 @@
+# Example ragchunk configuration
+
+# Ignore configuration
+ignore:
+  extensions:
+    - .bin
+    - .exe
+    - .so
+    - .dylib
+    - .dll
+  globs:
+    - "**/__pycache__/**"
+    - "**/.git/**"
+  max_bytes: 10485760  # 10MB
+
+# Chunker configuration
+chunker:
+  token_budget: 512
+  overlap: 50
+  chunker_version: "1.0.0"
+  preserve_markdown_fences: true
+  preserve_json_structure: true
+
+# Embedding configuration
+embed:
+  provider: "noop"  # or "sentence-transformers"
+  model_id: null  # Auto-selected if null
+  batch_size: 32
+
+# Pooling configuration
+pooling:
+  strategy: "mean"  # or "weighted"
+  strategy_version: "1.0.0"
+  weights: null  # For weighted: {"field": 2.0, "type": 1.5}
+
+# Normalizer version (affects ID determinism)
+normalizer_version: "1.0.0"
+

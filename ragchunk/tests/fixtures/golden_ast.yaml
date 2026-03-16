@@ -1,0 +1,30 @@
+# Extended golden dataset with AST semantic artifact queries
+
+queries:
+  - query: "Where is /discounts route defined?"
+    expected_artifact_ids: []  # Will be populated from actual extraction
+    expected_artifact_types: ["express_route"]
+    metadata:
+      route_path: "/discounts"
+      route_method: "POST"
+
+  - query: "Where is useDiscounts hook?"
+    expected_artifact_ids: []
+    expected_artifact_types: ["hook"]
+    metadata:
+      hook_name: "useDiscounts"
+
+  - query: "What is the UserProfile component?"
+    expected_artifact_ids: []
+    expected_artifact_types: ["component"]
+    metadata:
+      component_name: "UserProfile"
+
+  - query: "Where is the DiscountSchema defined?"
+    expected_artifact_ids: []
+    expected_artifact_types: ["schema_definition"]
+    metadata:
+      schema_name: "DiscountSchema"
+
+k_values: [1, 5, 10]
+
